@@ -1,24 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { AppProvider } from "./context/AppContext";
+
+// Importar componentes
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
+import CrearTicket from "./components/CrearTicket";
+import ListaTickets from "./components/ListaTickets";
+import ListaResueltos from "./components/ListaResueltos";
+import ListaCancelados from "./components/ListaCancelados";
+import TicketDetalle from "./components/TicketDetalle";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AppProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/crear" element={<CrearTicket />} />
+          <Route path="/tickets" element={<ListaTickets />} />
+          <Route path="/resueltos" element={<ListaResueltos />} />
+          <Route path="/cancelados" element={<ListaCancelados />} />
+          <Route path="/detalle/:id" element={<TicketDetalle />} />
+        </Routes>
+      </Router>
+    </AppProvider>
   );
 }
 
